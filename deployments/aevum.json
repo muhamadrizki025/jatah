@@ -1,0 +1,12 @@
+{
+  "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "registry": "0xa0a470bc53c96ce7b6b4f6fde744364fe29d5f65",
+  "vault": "0x1044e4547c91061c801a6bda5a9df0a46408a5cd",
+  "deployBlock": 4600649,
+  "verifier": "0x749dB55fafBeA5dBf64054D6133156dBE68dfc67",
+  "deployer": "0x749dB55fafBeA5dBf64054D6133156dBE68dfc67",
+  "mandates": {
+    "main": "1",
+    "revocable": "2"
+  }
+}
