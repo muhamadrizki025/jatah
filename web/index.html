@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jatah · allowances for AI agents on QDay Aevum</title>
+  <meta name="description" content="Give your AI agent a jatah, not your wallet. On-chain spending mandates for x402 agent payments in tUSD8 on QDay Aevum testnet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23231a4f'/><path d='M38 14v24a10 10 0 0 1-20 0' stroke='%23f2b33d' stroke-width='7' fill='none' stroke-linecap='round'/></svg>" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#"><span class="logo">J</span><span>Jatah</span></a>
+    <nav class="nav">
+      <a href="#receipts">Receipts</a>
+      <a href="#mandate">Mandate</a>
+      <a href="#create">New allowance</a>
+      <a href="#registry">Payees</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <div class="right">
+      <span id="net" class="chip chip-net" title="Network">Aevum · …</span>
+      <button id="connect" class="btn btn-dark">Connect wallet</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">x402 agent payments · tUSD8 · QDay Aevum testnet</p>
+        <h1>Give your AI agent a <em>jatah</em>,<br />not your wallet.</h1>
+        <p class="lede"><b>Jatah</b> is Indonesian for an allowance. You lock tUSD8 in a mandate with caps, an allow-list of verified merchants and an expiry. Your agent pays APIs per request over HTTP&nbsp;402, and the contract refuses anything you did not allow, even when the agent has been tricked.</p>
+        <div class="hero-cta">
+          <a class="btn btn-accent" href="#create">Open an allowance</a>
+          <a class="btn btn-ghost" href="#receipts">See live agent payments</a>
+        </div>
+      </div>
+      <div class="hero-stats" id="stats">
+        <div class="stat"><span class="k">Allowances opened</span><span class="v" id="s-mandates">–</span></div>
+        <div class="stat"><span class="k">Paid by agents</span><span class="v" id="s-spent">–</span></div>
+        <div class="stat"><span class="k">x402 payments</span><span class="v" id="s-count">–</span></div>
+        <div class="stat"><span class="k">Verified merchants</span><span class="v" id="s-payees">–</span></div>
+      </div>
+    </section>
+
+    <div id="banner" class="banner hidden"></div>
+
+    <section id="receipts" class="card">
+      <div class="card-head">
+        <h2>Live receipts</h2>
+        <p class="muted">Every agent payment is a <code>Spent</code> event: which allowance, which merchant, how much, and the hash of the exact HTTP request it paid for.</p>
+      </div>
+      <div class="table-wrap"><table class="table" id="receipts-table">
+        <thead><tr><th>When</th><th>Allowance</th><th>Merchant</th><th class="num">Amount</th><th>Request hash</th><th>Tx</th></tr></thead>
+        <tbody><tr><td colspan="6" class="muted">Loading from Aevum…</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section id="mandate" class="card">
+      <div class="card-head row">
+        <div><h2>Allowance inspector</h2><p class="muted">Look up any mandate. If it is yours, you can freeze it, top it up or revoke it here.</p></div>
+        <form id="lookup" class="inline"><label class="sr" for="mid">Mandate id</label><input id="mid" type="number" min="1" value="1" /><button class="btn btn-dark">Show</button></form>
+      </div>
+      <div id="mandate-view" class="mandate-view muted">Pick a mandate id.</div>
+    </section>
+
+    <section id="create" class="card">
+      <div class="card-head"><h2>Open an allowance</h2><p class="muted">One signature (EIP-2612 permit) and one transaction. Your tUSD8 stays in the vault; the agent never holds it.</p></div>
+      <form id="create-form" class="grid-form">
+        <label>Agent address<input name="agent" placeholder="0x… the agent's signing key or smart account" required /></label>
+        <label>Deposit (tUSD8)<input name="deposit" type="number" step="0.01" min="0.01" value="1" required /></label>
+        <label>Max per payment<input name="perTx" type="number" step="0.01" min="0.01" value="0.05" required /></label>
+        <label>Max per day<input name="daily" type="number" step="0.01" min="0.01" value="0.30" required /></label>
+        <label>Expires in (days)<input name="days" type="number" min="1" max="730" value="14" required /></label>
+        <label>Label<input name="label" maxlength="60" value="My research agent" /></label>
+        <fieldset class="payees"><legend>Merchants the agent may pay (verified only)</legend><div id="payee-picks" class="muted">Loading registry…</div></fieldset>
+        <div class="review" id="create-review"></div>
+        <div class="actions"><button type="button" id="review-btn" class="btn btn-ghost">Review</button><button id="create-btn" class="btn btn-accent" disabled>Sign &amp; open</button></div>
+        <ol class="steps" id="create-steps"></ol>
+      </form>
+    </section>
+
+    <section id="registry" class="card">
+      <div class="card-head"><h2>Payee registry · Confirmation of Payee</h2><p class="muted">Merchants register a name and endpoint; a verifier confirms them. Agents can only pay merchants that are both on your allow-list and Verified here.</p></div>
+      <div id="registry-list" class="payee-grid muted">Loading…</div>
+      <form id="cop" class="inline cop">
+        <input name="addr" placeholder="Merchant address 0x…" required />
+        <input name="name" placeholder="Name you expect, e.g. Nusantara Weather" required />
+        <button class="btn btn-dark">Confirm payee</button>
+        <span id="cop-result" class="cop-result"></span>
+      </form>
+    </section>
+
+    <section id="how" class="card how">
+      <div class="card-head"><h2>How it works</h2></div>
+      <img src="./architecture.svg" alt="Architecture: owner funds a JatahVault mandate; the agent signs EIP-712 Spend messages in response to HTTP 402; the merchant facilitator settles on Aevum; PayeeRegistry gates every payee" class="diagram" />
+      <div class="how-grid">
+        <div><h3>1 · Owner sets the leash</h3><p>Deposit, per-payment cap, daily cap, expiry, and a per-merchant limit for each allowed merchant. Pause, rotate the agent key or revoke with an instant refund at any time.</p></div>
+        <div><h3>2 · Agent pays per request</h3><p>A paid API answers <code>402</code> with a quote. The agent dry-runs <code>canSpend</code>, signs an EIP-712 <code>Spend</code> bound to that exact request, and retries with <code>X-PAYMENT</code>.</p></div>
+        <div><h3>3 · Merchant settles on Aevum</h3><p>The merchant's facilitator simulates, submits <code>JatahVault.spend</code>, waits for the receipt and only then returns the data, with the tx hash in <code>X-PAYMENT-RESPONSE</code>.</p></div>
+        <div><h3>4 · The vault says no</h3><p>Unlisted or unverified payee, over a cap, expired, paused, revoked, replayed or tampered: the payment reverts with a reason a person can read.</p></div>
+      </div>
+      <pre class="code"><code>git clone https://github.com/muhamadrizki025/jatah && cd jatah
+npm install && npm run demo   # local fork of Aevum, real tUSD8, every guardrail</code></pre>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Jatah · built for Aevum Builder Challenge #1 · testnet only, no real funds</span>
+    <span id="addrs" class="mono"></span>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "jatah",
+  "version": "0.1.0",
+  "private": true,
+  "description": "On-chain allowances for AI agents that pay per request (x402) in tUSD8 on QDay Aevum testnet",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "abi": "node tools/export-abi.mjs",
+    "test": "node --test test/*.test.mjs",
+    "merchant": "node server/merchant.mjs",
+    "agent": "node agent/agent.mjs",
+    "demo": "node scripts/demo.mjs",
+    "build:web": "node tools/build-web.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}
