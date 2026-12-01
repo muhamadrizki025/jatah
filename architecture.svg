@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="JetBrains Mono, ui-monospace, monospace">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#1e1840" stroke-width="1"/>
+    </pattern>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#cbd5e1"/></marker>
+    <marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2b33d"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+  </defs>
+  <rect width="1200" height="700" fill="#0f0b24"/>
+  <rect width="1200" height="700" fill="url(#grid)"/>
+
+  <text x="40" y="44" fill="#f8fafc" font-size="22" font-weight="700">Jatah · agent allowances paid over x402 on QDay Aevum</text>
+  <text x="40" y="68" fill="#94a3b8" font-size="12">Everything below the dashed line runs on Aevum testnet (chain 44005, Shanghai EVM). Money only moves inside JatahVault.spend.</text>
+
+  <!-- Off-chain actors -->
+  <g>
+    <rect x="40" y="100" width="230" height="110" rx="12" fill="rgba(8,51,68,.45)" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="58" y="128" fill="#e0f2fe" font-size="14" font-weight="700">Owner (human)</text>
+    <text x="58" y="150" fill="#94a3b8" font-size="11">browser wallet · dashboard</text>
+    <text x="58" y="172" fill="#94a3b8" font-size="11">sets caps, allow-list, expiry</text>
+    <text x="58" y="192" fill="#94a3b8" font-size="11">freeze · rotate key · revoke</text>
+  </g>
+  <g>
+    <rect x="470" y="100" width="260" height="110" rx="12" fill="rgba(6,78,59,.45)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="488" y="128" fill="#d1fae5" font-size="14" font-weight="700">AI agent</text>
+    <text x="488" y="150" fill="#94a3b8" font-size="11">holds only a signing key (EOA or</text>
+    <text x="488" y="168" fill="#94a3b8" font-size="11">ERC-1271 smart account), no funds</text>
+    <text x="488" y="190" fill="#94a3b8" font-size="11">task budget + canSpend dry run</text>
+  </g>
+  <g>
+    <rect x="910" y="100" width="250" height="110" rx="12" fill="rgba(120,53,15,.4)" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="928" y="128" fill="#fef3c7" font-size="14" font-weight="700">Merchant API</text>
+    <text x="928" y="150" fill="#94a3b8" font-size="11">x402 resource server +</text>
+    <text x="928" y="168" fill="#94a3b8" font-size="11">facilitator (pays gas, simulates,</text>
+    <text x="928" y="186" fill="#94a3b8" font-size="11">waits for receipt, then serves)</text>
+  </g>
+
+  <!-- x402 handshake -->
+  <path d="M730 130 H905" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="742" y="122" fill="#e2e8f0" font-size="11">① GET /weather</text>
+  <path d="M905 158 H735" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="742" y="152" fill="#e2e8f0" font-size="11">② 402 · price, payTo,</text>
+  <text x="742" y="176" fill="#94a3b8" font-size="10">quoteId, resourceHash</text>
+  <path d="M730 196 H905" stroke="#f2b33d" stroke-width="1.8" marker-end="url(#ay)"/>
+  <text x="742" y="214" fill="#f2b33d" font-size="11">④ X-PAYMENT (signed Spend)</text>
+  <path d="M905 238 Q820 252 735 238" stroke="#cbd5e1" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="760" y="268" fill="#e2e8f0" font-size="11">⑦ 200 data + X-PAYMENT-RESPONSE (tx hash)</text>
+
+  <line x1="30" y1="300" x2="1170" y2="300" stroke="#475569" stroke-dasharray="6 6"/>
+  <text x="40" y="292" fill="#64748b" font-size="10">off-chain</text>
+  <text x="40" y="318" fill="#64748b" font-size="10">on-chain · Aevum testnet</text>
+
+  <!-- Vault -->
+  <g>
+    <rect x="330" y="340" width="540" height="200" rx="14" fill="rgba(76,29,149,.45)" stroke="#a78bfa" stroke-width="2"/>
+    <text x="352" y="370" fill="#ede9fe" font-size="16" font-weight="700">JatahVault</text>
+    <text x="470" y="370" fill="#a78bfa" font-size="11">one mandate per agent · holds the owner's tUSD8</text>
+    <text x="352" y="398" fill="#cbd5e1" font-size="11">spend(id, payee, amount, resource, nonce, deadline, sig) checks, in order:</text>
+    <text x="352" y="422" fill="#e2e8f0" font-size="11">• agent signature (EIP-712, chain + vault bound) · nonce unused · deadline</text>
+    <text x="352" y="442" fill="#e2e8f0" font-size="11">• not revoked · not paused · not expired · amount &gt; 0</text>
+    <text x="352" y="462" fill="#e2e8f0" font-size="11">• payee on owner's allow-list and under its own lifetime limit</text>
+    <text x="352" y="482" fill="#e2e8f0" font-size="11">• payee Verified in PayeeRegistry (Confirmation of Payee)</text>
+    <text x="352" y="502" fill="#e2e8f0" font-size="11">• ≤ per-payment cap · ≤ rolling daily cap · ≤ balance</text>
+    <text x="352" y="526" fill="#fb7185" font-size="11">else revert SpendRejected(Reason) → plain-language error in UI and agent</text>
+  </g>
+
+  <!-- registry + token -->
+  <g>
+    <rect x="40" y="380" width="230" height="120" rx="12" fill="rgba(136,19,55,.4)" stroke="#fb7185" stroke-width="1.5"/>
+    <text x="58" y="408" fill="#ffe4e6" font-size="14" font-weight="700">PayeeRegistry</text>
+    <text x="58" y="430" fill="#94a3b8" font-size="11">merchant registers name +</text>
+    <text x="58" y="448" fill="#94a3b8" font-size="11">endpoint → verifier marks</text>
+    <text x="58" y="466" fill="#94a3b8" font-size="11">Verified / Suspended</text>
+    <text x="58" y="486" fill="#94a3b8" font-size="11">confirm(addr, name) for CoP</text>
+  </g>
+  <path d="M330 440 H275" stroke="#fb7185" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="280" y="432" fill="#fb7185" font-size="10">isVerified</text>
+
+  <g>
+    <rect x="930" y="380" width="230" height="120" rx="12" fill="rgba(30,41,59,.6)" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="948" y="408" fill="#f1f5f9" font-size="14" font-weight="700">tUSD8</text>
+    <text x="948" y="430" fill="#94a3b8" font-size="11">0x4565…3483 · 6 decimals</text>
+    <text x="948" y="448" fill="#94a3b8" font-size="11">EIP-2612 permit (1-tx open)</text>
+    <text x="948" y="466" fill="#94a3b8" font-size="11">EIP-3009 (x402 "exact")</text>
+  </g>
+  <path d="M870 450 H925" stroke="#f2b33d" stroke-width="1.8" marker-end="url(#ay)"/>
+  <text x="878" y="440" fill="#f2b33d" font-size="10">⑥ pay</text>
+
+  <!-- arrows across the line -->
+  <path d="M155 210 V335 Q155 345 170 352 L325 400" stroke="#22d3ee" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="166" y="250" fill="#67e8f9" font-size="10">permit + createMandate (1 tx)</text>
+  <text x="166" y="266" fill="#67e8f9" font-size="10">setPaused · revoke(refund)</text>
+  <path d="M600 210 V335" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#a)"/>
+  <text x="608" y="290" fill="#6ee7b7" font-size="10">③ canSpend (free dry run)</text>
+  <path d="M1035 210 V320 Q1035 330 1020 333 L875 360" stroke="#fbbf24" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="1028" y="290" fill="#fde68a" font-size="10" text-anchor="end">⑤ simulate + spend()</text>
+
+  <!-- dashboard -->
+  <g>
+    <rect x="330" y="580" width="540" height="80" rx="12" fill="rgba(8,51,68,.35)" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="352" y="608" fill="#e0f2fe" font-size="13" font-weight="700">Dashboard (static, GitHub Pages)</text>
+    <text x="352" y="630" fill="#94a3b8" font-size="11">reads Spent / MandateCreated events in 1,000-block chunks · no backend</text>
+    <text x="352" y="648" fill="#94a3b8" font-size="11">live receipts · allowance inspector · open / freeze / revoke · CoP checker</text>
+  </g>
+  <path d="M600 575 V545" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#a)"/>
+</svg>
