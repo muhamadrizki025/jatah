@@ -1,0 +1,188 @@
+{
+  "network": "aevum",
+  "chainId": 44005,
+  "steps": [
+    {
+      "t": "2026-12-01T12:38:12.985Z",
+      "step": "deploy PayeeRegistry",
+      "tx": "0x017f864728a1f4e9a457553bcb2a4fde2eacec358e511c6c7bf5b635f9dc3cd7",
+      "address": "0xa0a470bc53c96ce7b6b4f6fde744364fe29d5f65",
+      "explorer": "https://explorer-test.qday.info/tx/0x017f864728a1f4e9a457553bcb2a4fde2eacec358e511c6c7bf5b635f9dc3cd7"
+    },
+    {
+      "t": "2026-12-01T12:38:14.604Z",
+      "step": "deploy JatahVault",
+      "tx": "0x2fea5a1ddee42159b234cdb8ce5d46304593131911418928604f3bf02077525c",
+      "address": "0x1044e4547c91061c801a6bda5a9df0a46408a5cd",
+      "explorer": "https://explorer-test.qday.info/tx/0x2fea5a1ddee42159b234cdb8ce5d46304593131911418928604f3bf02077525c"
+    },
+    {
+      "t": "2026-12-01T12:38:19.763Z",
+      "step": "gas → merchant",
+      "tx": "0xb0dc936c96697fc7cb13323a135e6aa85843d4aed7376acf0307839debf7fe38",
+      "explorer": "https://explorer-test.qday.info/tx/0xb0dc936c96697fc7cb13323a135e6aa85843d4aed7376acf0307839debf7fe38"
+    },
+    {
+      "t": "2026-12-01T12:38:25.528Z",
+      "step": "gas → merchant2",
+      "tx": "0x5b07eeff58b4363e9734e8a99fa5b2987bef09abb5e4b220f1cfc72db9e3c751",
+      "explorer": "https://explorer-test.qday.info/tx/0x5b07eeff58b4363e9734e8a99fa5b2987bef09abb5e4b220f1cfc72db9e3c751"
+    },
+    {
+      "t": "2026-12-01T12:38:31.278Z",
+      "step": "gas → agent",
+      "tx": "0x66731c9880f2ab42b4eb77d9f8baaa1bdd66ceb3c65579bf93029317373fb6e0",
+      "explorer": "https://explorer-test.qday.info/tx/0x66731c9880f2ab42b4eb77d9f8baaa1bdd66ceb3c65579bf93029317373fb6e0"
+    },
+    {
+      "t": "2026-12-01T12:38:33.009Z",
+      "step": "gas → payer",
+      "tx": "0xbc7642aefee41a86c30e81ae8a3d4b3e820f23cee6fefa81ab7e428b16588cf0",
+      "explorer": "https://explorer-test.qday.info/tx/0xbc7642aefee41a86c30e81ae8a3d4b3e820f23cee6fefa81ab7e428b16588cf0"
+    },
+    {
+      "t": "2026-12-01T12:38:38.791Z",
+      "step": "register Nusantara Weather",
+      "tx": "0x342e4c380ca22d275a0945d2e16761eb9177d1fb808215f28e10e097b5abcf06",
+      "explorer": "https://explorer-test.qday.info/tx/0x342e4c380ca22d275a0945d2e16761eb9177d1fb808215f28e10e097b5abcf06"
+    },
+    {
+      "t": "2026-12-01T12:38:44.646Z",
+      "step": "verify Nusantara Weather",
+      "tx": "0xcfc4d01ce361fb52a9762f41a1042aaa6e066ed4159dfe17ab3044a552ff60b2",
+      "explorer": "https://explorer-test.qday.info/tx/0xcfc4d01ce361fb52a9762f41a1042aaa6e066ed4159dfe17ab3044a552ff60b2"
+    },
+    {
+      "t": "2026-12-01T12:38:50.396Z",
+      "step": "register Rupiah FX Desk",
+      "tx": "0x1f512f19eec79e20ed6db6ce46ff14b4ebbd6b8dae973300649cdd87a72c58a6",
+      "explorer": "https://explorer-test.qday.info/tx/0x1f512f19eec79e20ed6db6ce46ff14b4ebbd6b8dae973300649cdd87a72c58a6"
+    },
+    {
+      "t": "2026-12-01T12:38:56.145Z",
+      "step": "verify Rupiah FX Desk",
+      "tx": "0x680d2baee0732fe5461c749fa1b7324b593638893ba00473ec22944f546e68ac",
+      "explorer": "https://explorer-test.qday.info/tx/0x680d2baee0732fe5461c749fa1b7324b593638893ba00473ec22944f546e68ac"
+    },
+    {
+      "t": "2026-12-01T12:39:02.083Z",
+      "step": "owner opens mandate #1 \"Bali trip research agent\" with permit (1 tx)",
+      "tx": "0x8856900768d0dd9b0027ed45d58f020b2b59caacfee6ee3c3437312b0e9d2208",
+      "mandateId": "1",
+      "deposit": "2",
+      "perTxCap": "0.05",
+      "dailyCap": "0.30",
+      "explorer": "https://explorer-test.qday.info/tx/0x8856900768d0dd9b0027ed45d58f020b2b59caacfee6ee3c3437312b0e9d2208"
+    },
+    {
+      "t": "2026-12-01T12:39:07.859Z",
+      "step": "tUSD8 → payer wallet (for x402 exact)",
+      "tx": "0x0d2e0d3ad7e02871525b272ab497fe3513f329202cd9276cdb084897c68c51af",
+      "explorer": "https://explorer-test.qday.info/tx/0x0d2e0d3ad7e02871525b272ab497fe3513f329202cd9276cdb084897c68c51af"
+    },
+    {
+      "t": "2026-12-01T12:39:17.189Z",
+      "step": "x402 paid /weather from mandate #1",
+      "tx": "0x32b2dd141e4d23e6692a56bdaa17e9ad429a6008096908a66a1ef176f31aed6f",
+      "url": "http://127.0.0.1:4021/weather?city=denpasar",
+      "explorer": "https://explorer-test.qday.info/tx/0x32b2dd141e4d23e6692a56bdaa17e9ad429a6008096908a66a1ef176f31aed6f"
+    },
+    {
+      "t": "2026-12-01T12:39:20.888Z",
+      "step": "x402 paid /fx from mandate #1",
+      "tx": "0x6c8d756602aea5bb472771840831d48ed9dbb0cc066f2965258eeaf0c3e5a156",
+      "url": "http://127.0.0.1:4022/fx?pair=USD-IDR",
+      "explorer": "https://explorer-test.qday.info/tx/0x6c8d756602aea5bb472771840831d48ed9dbb0cc066f2965258eeaf0c3e5a156"
+    },
+    {
+      "t": "2026-12-01T12:39:23.746Z",
+      "step": "x402 paid /news from mandate #1",
+      "tx": "0x36707d977cc7ff25a3a412739f41fb6e33c4bf5382fc77aa63c70b5cf108cd09",
+      "url": "http://127.0.0.1:4021/news?topic=bali",
+      "explorer": "https://explorer-test.qday.info/tx/0x36707d977cc7ff25a3a412739f41fb6e33c4bf5382fc77aa63c70b5cf108cd09"
+    },
+    {
+      "t": "2026-12-01T12:39:26.557Z",
+      "step": "x402 paid /news (naive agent)",
+      "tx": "0xa5d8980a977e118de1454c1a32b634bbacc301e51d28b0719e7b5a0029c7ad7c",
+      "explorer": "https://explorer-test.qday.info/tx/0xa5d8980a977e118de1454c1a32b634bbacc301e51d28b0719e7b5a0029c7ad7c"
+    },
+    {
+      "t": "2026-12-01T12:39:32.239Z",
+      "step": "injected payment to attacker BLOCKED on-chain",
+      "tx": "0xc09bf2f32a8a1a87eda9d3250e65844adb28d8d5e033ba4a27f80c8f5e70d848",
+      "reason": "PayeeNotAllowed",
+      "note": "failed tx is the proof: SpendRejected(PayeeNotAllowed)",
+      "explorer": "https://explorer-test.qday.info/tx/0xc09bf2f32a8a1a87eda9d3250e65844adb28d8d5e033ba4a27f80c8f5e70d848"
+    },
+    {
+      "t": "2026-12-01T12:39:32.431Z",
+      "step": "0.06 tUSD8 payment refused by canSpend dry run",
+      "reason": "OverPerTxCap"
+    },
+    {
+      "t": "2026-12-01T12:39:37.998Z",
+      "step": "owner pauses mandate",
+      "tx": "0x47fe55aa0c1842c26ff2da1b9d6870900f163c53bf400a92b3b754d651723590",
+      "explorer": "https://explorer-test.qday.info/tx/0x47fe55aa0c1842c26ff2da1b9d6870900f163c53bf400a92b3b754d651723590"
+    },
+    {
+      "t": "2026-12-01T12:39:38.197Z",
+      "step": "x402 purchase while paused refused",
+      "reason": "Paused"
+    },
+    {
+      "t": "2026-12-01T12:39:43.786Z",
+      "step": "owner unpauses mandate",
+      "tx": "0x4fdce5490c93e6395e97bcb677f79130eb87265c8565bbe6941079bf01b42fae",
+      "explorer": "https://explorer-test.qday.info/tx/0x4fdce5490c93e6395e97bcb677f79130eb87265c8565bbe6941079bf01b42fae"
+    },
+    {
+      "t": "2026-12-01T12:39:47.251Z",
+      "step": "x402 purchase after unpause",
+      "tx": "0xfcdb240c0c9648268b998445fedcee44dc2dd3fb6a8d906bb9e4a260dc60f574",
+      "explorer": "https://explorer-test.qday.info/tx/0xfcdb240c0c9648268b998445fedcee44dc2dd3fb6a8d906bb9e4a260dc60f574"
+    },
+    {
+      "t": "2026-12-01T12:39:49.928Z",
+      "step": "x402 exact payment (tUSD8 transferWithAuthorization)",
+      "tx": "0x092d05ace7c2b938a36b596bbd5219e6d855e22ec2119390213a7e58a5cd971f",
+      "explorer": "https://explorer-test.qday.info/tx/0x092d05ace7c2b938a36b596bbd5219e6d855e22ec2119390213a7e58a5cd971f"
+    },
+    {
+      "t": "2026-12-01T12:39:55.928Z",
+      "step": "owner opens mandate #2 \"Throwaway agent (revoke demo)\" with permit (1 tx)",
+      "tx": "0x6842993574984ed8a783eafc250f0d6ae030321379831e50549ee280a14e8810",
+      "mandateId": "2",
+      "deposit": "0.2",
+      "perTxCap": "0.05",
+      "dailyCap": "0.30",
+      "explorer": "https://explorer-test.qday.info/tx/0x6842993574984ed8a783eafc250f0d6ae030321379831e50549ee280a14e8810"
+    },
+    {
+      "t": "2026-12-01T12:39:58.295Z",
+      "step": "x402 paid from mandate #2",
+      "tx": "0xd0f5b925d8390cdb32ba7a34f3029b33150bb2e901f52005c2c929c7352e40ff",
+      "explorer": "https://explorer-test.qday.info/tx/0xd0f5b925d8390cdb32ba7a34f3029b33150bb2e901f52005c2c929c7352e40ff"
+    },
+    {
+      "t": "2026-12-01T12:40:04.329Z",
+      "step": "owner revokes mandate #2",
+      "tx": "0x7b8fc747f3b3b19bde2e8ac30728b0355ada4861506c94d77ee36ca808b9219f",
+      "refunded": "0.19",
+      "explorer": "https://explorer-test.qday.info/tx/0x7b8fc747f3b3b19bde2e8ac30728b0355ada4861506c94d77ee36ca808b9219f"
+    },
+    {
+      "t": "2026-12-01T12:40:04.528Z",
+      "step": "x402 purchase after revoke refused",
+      "reason": "Revoked"
+    },
+    {
+      "t": "2026-12-01T12:40:04.723Z",
+      "step": "final state of main mandate",
+      "balance": "1.90",
+      "totalSpent": "0.10",
+      "periodSpent": "0.10"
+    }
+  ]
+}

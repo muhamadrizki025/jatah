@@ -167,3 +167,6 @@ dialog::backdrop { background: rgba(29, 22, 64, .45); }
 .pick input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--ink); }
 .stat .v small { font: 600 14px var(--font); color: var(--muted); }
 section { scroll-margin-top: 84px; }
+
+.row-bad td { background: var(--bad-bg); }
+#proof-table td.mono { white-space: nowrap; }

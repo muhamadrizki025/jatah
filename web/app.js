@@ -105,6 +105,30 @@ async function loadReceipts() {
   tb.querySelectorAll("[data-mid]").forEach((a) => a.addEventListener("click", () => { $("#mid").value = a.dataset.mid; showMandate(); }));
 }
 
+const SCEN = [
+  [/deploy/, "Setup"], [/gas →|register|verify|tUSD8 → payer/, "Setup"], [/opens mandate #1/, "Setup"],
+  [/from mandate #1/, "1 · Agent pays over x402"], [/naive|BLOCKED/, "2 · Prompt injection"], [/per-payment cap|canSpend/, "3 · Per-payment cap"],
+  [/paus|unpause/, "4 · Freeze / unfreeze"], [/exact/, "5 · x402 exact (EIP-3009)"], [/mandate #2|revoke/, "6 · Revoke kill switch"], [/final state/, "Result"],
+];
+async function loadProof() {
+  if (networkName !== "aevum") return ($("#proof").style.display = "none");
+  const ev = await fetch("./evidence/aevum.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const tb = $("#proof-table tbody");
+  if (!ev) return (tb.innerHTML = `<tr><td colspan="4" class="muted">No testnet evidence published yet.</td></tr>`);
+  tb.innerHTML = ev.steps.map((s) => {
+    const scen = (SCEN.find(([re]) => re.test(s.step)) ?? [0, ""])[1];
+    const blocked = /BLOCKED/.test(s.step);
+    const refused = /refused/.test(s.step);
+    const res = blocked ? `<span class="chip chip-bad">Reverted · ${esc(s.reason ?? "PayeeNotAllowed")}</span>`
+      : refused ? `<span class="chip chip-warn">Refused${s.reason ? " · " + esc(s.reason) : ""}</span>`
+      : s.step.startsWith("final") ? `<span class="chip">${esc(s.balance)} left · ${esc(s.totalSpent)} spent</span>`
+      : s.refunded ? `<span class="chip chip-ok">Refunded ${esc(s.refunded)} tUSD8</span>`
+      : s.address ? `<span class="mono">${link(explorerAddr(s.address), short(s.address))}</span>`
+      : `<span class="chip chip-ok">Success</span>`;
+    return `<tr${blocked ? ' class="row-bad"' : ""}><td>${esc(scen)}</td><td>${esc(s.step)}</td><td>${res}</td><td class="mono">${s.tx ? link(explorerTx(s.tx), short(s.tx)) : "—"}</td></tr>`;
+  }).join("");
+}
+
 async function showMandate() {
   const id = BigInt($("#mid").value || "1");
   const view = $("#mandate-view");
@@ -278,6 +302,7 @@ async function main() {
     return;
   }
   $("#addrs").innerHTML = `vault ${link(explorerAddr(D.vault), short(D.vault))} · registry ${link(explorerAddr(D.registry), short(D.registry))}`;
+  loadProof().catch(() => {});
   await loadRegistry();
   await Promise.all([loadReceipts(), showMandate()]);
   setInterval(() => loadReceipts().catch(() => {}), 20_000);

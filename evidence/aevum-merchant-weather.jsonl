@@ -1,0 +1,8 @@
+{"t":"2026-12-01T12:39:14.023Z","merchant":"weather","event":"quote","path":"/weather","price":"0.02","quoteId":"fb711210-d336-4d24-8672-425280b46e90"}
+{"t":"2026-12-01T12:39:17.152Z","merchant":"weather","event":"settled","path":"/weather","scheme":"jatah","amount":"20000","tx":"0x32b2dd141e4d23e6692a56bdaa17e9ad429a6008096908a66a1ef176f31aed6f","block":"4600715","payer":"mandate#1"}
+{"t":"2026-12-01T12:39:20.892Z","merchant":"weather","event":"quote","path":"/news","price":"0.03","quoteId":"bada8bcc-1f63-4090-81dc-a2abd60fc658"}
+{"t":"2026-12-01T12:39:23.741Z","merchant":"weather","event":"settled","path":"/news","scheme":"jatah","amount":"30000","tx":"0x36707d977cc7ff25a3a412739f41fb6e33c4bf5382fc77aa63c70b5cf108cd09","block":"4600721","payer":"mandate#1"}
+{"t":"2026-12-01T12:39:23.750Z","merchant":"weather","event":"quote","path":"/news","price":"0.03","quoteId":"177e3a52-4629-4deb-a157-a0c515ef90f8"}
+{"t":"2026-12-01T12:39:26.549Z","merchant":"weather","event":"settled","path":"/news","scheme":"jatah","amount":"30000","tx":"0xa5d8980a977e118de1454c1a32b634bbacc301e51d28b0719e7b5a0029c7ad7c","block":"4600724","payer":"mandate#1"}
+{"t":"2026-12-01T12:39:47.254Z","merchant":"weather","event":"quote","path":"/weather","price":"0.02","quoteId":"45d1fd95-c7f5-4951-a191-234029d1c480"}
+{"t":"2026-12-01T12:39:49.895Z","merchant":"weather","event":"settled","path":"/weather","scheme":"exact","amount":"20000","tx":"0x092d05ace7c2b938a36b596bbd5219e6d855e22ec2119390213a7e58a5cd971f","block":"4600747","payer":"0x8bd05796bAf8F40E1CBfebc6b9D80FFc8C381EBd"}
